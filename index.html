@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>BankCentral</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Bank<span class="highlight">Central</span></h1>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="login.html">Iniciar Sesión</a>
+    <a href="registro.html">Registrarse</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Tu dinero, <span class="highlight">seguro</span> y siempre disponible</h2>
+  <p>Gestiona tus finanzas de forma rápida y segura.</p>
+  <button class="btn" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+  <button class="btn" onclick="window.location.href='registro.html'">Registrarse</button>
+</section>
+
+<section class="container">
+  <h2 class="titulo">Nuestros Servicios</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="images/ahorros.png">
+      <h3>Cuenta de Ahorros</h3>
+      <p>Ahorra y genera intereses de forma segura.</p>
+      <a href="login.html" class="btn-card">Abrir cuenta</a>
+    </div>
+    <div class="card">
+      <img src="images/corriente.png">
+      <h3>Cuenta Corriente</h3>
+      <p>Gestiona tu dinero con total libertad.</p>
+      <a href="login.html" class="btn-card">Abrir cuenta</a>
+    </div>
+    <div class="card">
+      <img src="images/credito.png">
+      <h3>Tarjeta de Crédito</h3>
+      <p>Compra ahora y paga después fácilmente.</p>
+      <a href="login.html" class="btn-card">Solicitar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!--  beneficios                         -->
+<!-- ============================================================ -->
+<section class="beneficios">
+  <h2 class="titulo">Por que elegirnos</h2>
+  <div class="beneficios-grid">
+    <div class="beneficio-item">
+      <div class="beneficio-icono"><i class="fas fa-shield-alt"></i></div>
+      <h3>Seguridad Total</h3>
+      <p>Tu dinero protegido con los mas altos estandares de seguridad bancaria digital.</p>
+    </div>
+    <div class="beneficio-item">
+      <div class="beneficio-icono"><i class="fas fa-bolt"></i></div>
+      <h3>Transacciones Rapidas</h3>
+      <p>Realiza consignaciones, retiros y transferencias en segundos desde cualquier dispositivo.</p>
+    </div>
+    <div class="beneficio-item">
+      <div class="beneficio-icono"><i class="fas fa-headset"></i></div>
+      <h3>Soporte 24/7</h3>
+      <p>Nuestro equipo de atencion al cliente esta disponible todos los dias del ano.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Presentacion de la empresa      -->
+<!-- historia, mision,      -->
+<!-- vision y valores        -->
+
+<section class="empresa">
+  <div class="empresa-contenido">
+
+    <div class="empresa-texto">
+      <span class="empresa-etiqueta">Quienes somos</span>
+      <h2>BankCentral: Mas de 20 años cuidando tu dinero</h2>
+      <p>
+        BankCentral nacio en 2004 con una vision clara: democratizar el acceso 
+        a los servicios financieros en Colombia. Desde nuestros inicios hemos 
+        crecido para convertirnos en uno de los bancos digitales de mayor 
+        confianza del pais, con mas de 2 millones de clientes activos.
+      </p>
+      <p>
+        Creemos que cada persona merece un banco que trabaje para ella, 
+        que sea transparente, rapido y que este siempre disponible. 
+        Por eso construimos una plataforma 100% digital sin filas ni papeleos.
+      </p>
+
+      <div class="empresa-stats">
+        <div class="stat">
+          <span class="stat-numero">2M+</span>
+          <span class="stat-label">Clientes activos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-numero">20+</span>
+          <span class="stat-label">"Años de experiencia"</span>
+        </div>
+        <div class="stat">
+          <span class="stat-numero">99.9%</span>
+          <span class="stat-label">Disponibilidad</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="empresa-valores">
+      <div class="valor-card">
+        <i class="fas fa-bullseye"></i>
+        <h4>Mision</h4>
+        <p>Ofrecer soluciones financieras digitales accesibles, seguras y eficientes que mejoren la calidad de vida de nuestros clientes.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fas fa-eye"></i>
+        <h4>Vision</h4>
+        <p>Ser el banco digital de referencia en Colombia para 2030, reconocido por la confianza y la innovacion tecnologica.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fas fa-heart"></i>
+        <h4>Valores</h4>
+        <p>Transparencia, seguridad, innovacion y compromiso con el bienestar financiero de cada cliente.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ============================================================ -->
+
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">Bank<span>Central</span></h2>
+      <p>Tu banco digital de confianza. Seguro, rápido y siempre disponible para gestionar tus finanzas.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/bank.central.medellin/"><i class="fab fa-instagram"></i></a>
+       
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Productos</h3>
+      <ul>
+        <li><a href="login.html">Cuenta de Ahorros</a></li>
+        <li><a href="login.html">Cuenta Corriente</a></li>
+        <li><a href="login.html">Tarjeta de Crédito</a></li>
+        <li><a href="#">Simulador de cuotas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Mi cuenta</h3>
+      <ul>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="registro.html">Registrarse</a></li>
+        <li><a href="#">Panel de transacciones</a></li>
+        <li><a href="#">Cambiar contraseña</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Soporte</h3>
+      <ul>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 BankCentral - Todos los derechos reservados</p>
+  </div>
+</footer>
+
+</body>
+</html>

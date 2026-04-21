@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel - BankCentral</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+<header class="dashboard-header">
+  <h1>Bank<span class="highlight">Central</span></h1>
+  <div class="header-usuario">
+    <span>Bienvenido, <strong id="nombreUsuario">Usuario</strong></span>
+    <button class="btn-cerrar" id="btnCerrarSesion">Cerrar Sesion</button>
+  </div>
+</header>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <ul class="menu-lateral">
+      <li><button class="menu-btn activo" data-seccion="saldo"><i class="fas fa-wallet"></i> Consultar Saldo</button></li>
+      <li><button class="menu-btn" data-seccion="consignar"><i class="fas fa-arrow-down"></i> Consignar</button></li>
+      <li><button class="menu-btn" data-seccion="retirar"><i class="fas fa-arrow-up"></i> Retirar</button></li>
+      <li><button class="menu-btn" data-seccion="transferir"><i class="fas fa-exchange-alt"></i> Transferir</button></li>
+      <li><button class="menu-btn" data-seccion="movimientos"><i class="fas fa-list"></i> Movimientos</button></li>
+      <!-- ============================================================ -->
+      <!-- Boton tarjeta de credito en el menu          -->
+      <!-- ============================================================ -->
+      <li><button class="menu-btn" data-seccion="credito"><i class="fas fa-credit-card"></i> Tarjeta de Credito</button></li>
+      <!--  -->
+      <li><button class="menu-btn" data-seccion="perfil"><i class="fas fa-user"></i> Perfil</button></li>
+      <!-- ============================================================ -->
+      <!-- usuario admin  -->
+      <!-- ============================================================ -->
+      <li><button class="menu-btn" data-seccion="admin" id="btnAdmin" style="display:none;"><i class="fas fa-cog"></i> Administrador</button></li>
+      <!---->
+    </ul>
+  </aside>
+
+  <main class="dashboard-contenido">
+
+    <!-- SALDO -->
+    <section class="seccion activa" id="seccion-saldo">
+      <h2 class="seccion-titulo">Consultar Saldo</h2>
+      <div class="saldo-card">
+        <p class="saldo-label">Saldo disponible</p>
+        <p class="saldo-valor" id="saldoValor">$ 0</p>
+        <p class="saldo-tipo" id="saldoTipo">Tipo de cuenta</p>
+      </div>
+    </section>
+
+    <!-- CONSIGNAR -->
+    <section class="seccion" id="seccion-consignar">
+      <h2 class="seccion-titulo">Consignar Dinero</h2>
+      <div class="operacion-card">
+        <div class="alerta" id="alertaConsignar" style="display:none;"></div>
+        <div class="input-group">
+          <input type="number" id="montoConsignar" placeholder="Monto a consignar" min="1">
+        </div>
+        <button class="btn-login" id="btnConsignar">Consignar</button>
+      </div>
+    </section>
+
+    <!-- RETIRAR -->
+    <section class="seccion" id="seccion-retirar">
+      <h2 class="seccion-titulo">Retirar Dinero</h2>
+      <div class="operacion-card">
+        <div class="alerta" id="alertaRetirar" style="display:none;"></div>
+        <div class="input-group">
+          <input type="number" id="montoRetirar" placeholder="Monto a retirar" min="1">
+        </div>
+        <button class="btn-login" id="btnRetirar">Retirar</button>
+      </div>
+    </section>
+
+    <!-- TRANSFERIR -->
+    <section class="seccion" id="seccion-transferir">
+      <h2 class="seccion-titulo">Transferir</h2>
+      <div class="operacion-card">
+        <div class="alerta" id="alertaTransferir" style="display:none;"></div>
+        <div class="input-group">
+          <input type="text" id="destinoUsuario" placeholder="Usuario destino">
+        </div>
+        <div class="input-group">
+          <select id="destinoProducto" class="select-producto">
+            <option value="">Tipo de cuenta destino</option>
+            <option value="ahorros">Cuenta de Ahorros</option>
+            <option value="corriente">Cuenta Corriente</option>
+            <option value="credito">Tarjeta de Credito</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <input type="number" id="montoTransferir" placeholder="Monto a transferir" min="1">
+        </div>
+        <button class="btn-login" id="btnTransferir">Transferir</button>
+      </div>
+    </section>
+
+    <!-- MOVIMIENTOS -->
+    <section class="seccion" id="seccion-movimientos">
+      <h2 class="seccion-titulo">Movimientos</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla-movimientos">
+          <thead>
+            <tr>
+              <th>Fecha y Hora</th>
+              <th>Tipo</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoMovimientos"></tbody>
+        </table>
+        <p class="sin-movimientos" id="sinMovimientos">No hay movimientos registrados.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+   
+    <section class="seccion" id="seccion-credito">
+      <h2 class="seccion-titulo">Tarjeta de Credito</h2>
+
+      <div class="operacion-card" style="margin-bottom:25px;">
+        <h3 class="subtitulo-perfil">Estado de la tarjeta</h3>
+        <div id="creditoInfo" class="credito-info">
+          <!--  JS  -->
+        </div>
+      </div>
+
+      <div class="operacion-card" style="margin-bottom:25px;">
+        <h3 class="subtitulo-perfil">Realizar una compra</h3>
+        <div class="alerta" id="alertaCredito" style="display:none;"></div>
+        <div class="input-group">
+          <input type="number" id="montoCompra" placeholder="Monto de la compra" min="1">
+        </div>
+        <div class="input-group">
+          <select id="numeroCuotas" class="select-producto">
+            <option value="">Numero de cuotas</option>
+            <option value="1">1 cuota (0% interes)</option>
+            <option value="2">2 cuotas (0% interes)</option>
+            <option value="3">3 cuotas (1.9% mensual)</option>
+            <option value="6">6 cuotas (1.9% mensual)</option>
+            <option value="7">7 cuotas (2.3% mensual)</option>
+            <option value="12">12 cuotas (2.3% mensual)</option>
+            <option value="24">24 cuotas (2.3% mensual)</option>
+          </select>
+        </div>
+        <button class="btn-login" id="btnComprar">Registrar Compra</button>
+      </div>
+
+      <div class="operacion-card">
+        <h3 class="subtitulo-perfil">Pagar deuda</h3>
+        <div class="input-group">
+          <input type="number" id="montoPagoCredito" placeholder="Monto a pagar" min="1">
+        </div>
+        <button class="btn-login" id="btnPagarCredito">Pagar</button>
+      </div>
+    </section>
+    <!--  Tarjeta de credito -->
+
+    <!-- PERFIL -->
+    <section class="seccion" id="seccion-perfil">
+      <h2 class="seccion-titulo">Perfil</h2>
+      <div class="operacion-card" style="margin-bottom:25px;">
+        <h3 class="subtitulo-perfil">Datos Personales</h3>
+        <div class="alerta" id="alertaPerfil" style="display:none;"></div>
+        <div class="input-group">
+          <input type="text" id="perfilNombre" placeholder="Nombre completo">
+        </div>
+        <div class="input-group">
+          <input type="text" id="perfilCelular" placeholder="Celular">
+        </div>
+        <button class="btn-login" id="btnGuardarPerfil">Guardar Cambios</button>
+      </div>
+      <div class="operacion-card">
+        <h3 class="subtitulo-perfil">Cambiar Contrasena</h3>
+        <div class="alerta" id="alertaContrasena" style="display:none;"></div>
+        <div class="input-group">
+          <input type="password" id="claveActual" placeholder="Contrasena actual">
+        </div>
+        <div class="input-group">
+          <input type="password" id="claveNueva" placeholder="Nueva contrasena">
+        </div>
+        <div class="input-group">
+          <input type="password" id="claveConfirmar" placeholder="Confirmar nueva contrasena">
+        </div>
+        <button class="btn-login" id="btnCambiarContrasena">Cambiar Contrasena</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+  
+    <section class="seccion" id="seccion-admin">
+      <h2 class="seccion-titulo">Panel de Administrador</h2>
+
+      <div class="operacion-card" style="margin-bottom:25px;">
+        <h3 class="subtitulo-perfil">Agregar nuevo usuario</h3>
+        <div class="alerta" id="alertaAdmin" style="display:none;"></div>
+        <div class="input-group">
+          <input type="text" id="adminNombre" placeholder="Nombre completo">
+        </div>
+        <div class="input-group">
+          <input type="text" id="adminUsuario" placeholder="Nombre de usuario">
+        </div>
+        <div class="input-group">
+          <input type="password" id="adminClave" placeholder="Contrasena inicial">
+        </div>
+        <div class="input-group">
+          <select id="adminProducto" class="select-producto">
+            <option value="">Tipo de cuenta</option>
+            <option value="ahorros">Cuenta de Ahorros</option>
+            <option value="corriente">Cuenta Corriente</option>
+            <option value="credito">Tarjeta de Credito</option>
+          </select>
+        </div>
+        <button class="btn-login" id="btnAdminAgregar">Agregar Usuario</button>
+      </div>
+
+      <div class="tabla-contenedor">
+        <h3 class="subtitulo-perfil" style="margin-bottom:15px;">Usuarios registrados</h3>
+        <table class="tabla-movimientos">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Usuario</th>
+              <th>Producto</th>
+              <th>Saldo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="adminTablaBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <!--  Panel administrador -->
+
+  </main>
+</div>
+
+<script src="banco.js"></script>
+</body>
+</html>
